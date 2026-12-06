@@ -1,33 +1,33 @@
-# 🌐 Interactive AI Engineering Portfolio Site
+# Interactive AI Engineering Portfolio Site
 
-[![CI Status](https://github.com/aravindaariv0904-collab/Aravind-Aariv/actions/workflows/ci.yml/badge.svg)](https://github.com/aravindaariv0904-collab/Aravind-Aariv/actions)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite)](https://vitejs.dev/)
+[![React](https://img.shields.io/badge/React-19-20232A?style=flat&logo=react)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?style=flat&logo=typescript)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat&logo=vite)](https://vitejs.dev/)
+[![Netlify](https://img.shields.io/badge/Netlify-Deployed-00C7B7?style=flat&logo=netlify)](https://aravind-aariv.netlify.app/)
 
-The interactive developer portfolio site of **Aravind Aariv** showcasing a fully audited, refactored, and verified suite of 11 repositories representing production-grade AI applications, full-stack monorepos, and visual audio engines.
-
----
-
-## 🎨 Core Features
-- **Aesthetic Glassmorphism Theme**: Floating radial background glow orbs and cursor-tilt parameters that bring pages to life.
-- **Dynamic Audited Repositories**: Full interactive catalog showcasing details and code linkages of all 11 projects.
-- **Experience Timeline**: Visually tracks Aravind's engineering timeline from Full-Stack Architect to Founding AI Engineer.
-- **Interactive Portfolio Agent**: Integrated chatbot assistant answering recruiter queries about Aravind's projects and skills in real-time.
+The interactive developer portfolio site of **Vejandla Aravind Aariv**, showcasing 8 featured AI/ML, quantum computing, and full-stack engineering projects along with experience, certifications, research focus areas, and a serverless contact workflow.
 
 ---
 
-## 🏗️ Tech Stack
-- **Framework**: React 19, Vite
-- **Iconography**: Lucide React
-- **Styles**: Glassmorphic Custom CSS
+## Core Features
+- **Interactive 3D & Motion UI**: Lazy-loaded Three.js background (`prefers-reduced-motion` aware), Lenis smooth scrolling, custom trailing cursor, and Framer Motion animations.
+- **Featured Projects & Case Studies**: Showcases 8 featured projects (3 flagship systems with interactive case-study modals + 5 engineered platforms) with live Netlify demos and repository links.
+- **Engineering Profile & Experience**: Tracks academic background, skills across 6 categories, research areas, certifications, and experience (Aspire Leadership Programme 2026 Cohort 4 Fellow and AI Intern at XTRAGRAD).
+- **Serverless Contact Function**: Netlify Function (`netlify/functions/contact.ts`) with input validation, honeypot spam protection, CRLF header sanitization, and Nodemailer SMTP delivery.
 
 ---
 
-## 🚀 How to Run Locally
+## Tech Stack
+- **Frontend**: React 19, TypeScript, Vite 8, Three.js, Framer Motion, Lenis, Lucide React
+- **Serverless Backend**: Netlify Functions (`netlify/functions/contact.ts`), Nodemailer
+- **Tooling & Testing**: Oxlint (`oxlint`), Node test runner via `tsx --test`
+
+---
+
+## How to Run Locally
 
 ### Prerequisites
-Make sure you have Node.js 18+ installed on your system.
+- Node.js 20+ (tested on Node.js 26) and npm
 
 ### Installation & Execution
 ```bash
@@ -38,12 +38,18 @@ npm run dev
 ```
 Open [http://localhost:5173](http://localhost:5173) in your web browser.
 
-### Run Production Build
+### Environment Variables (Optional for Contact Function)
+Copy `.env.example` to `.env` if testing the SMTP contact function locally (`SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`).
+
+### Lint, Test, and Build
 ```bash
-npm run build
+npm run lint     # Run oxlint across source files
+npm test         # Run Netlify contact function unit tests (tsx --test)
+npm run build    # Type-check (tsc -b) and build production bundle (vite build)
+npm run preview  # Preview production build locally
 ```
 
 ---
 
-## 📄 License
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+## Deployment
+Configured for Netlify via `netlify.toml` (`npm run build`, publish `dist`, functions `netlify/functions`, `/api/contact` redirect, and strict security headers including CSP and `X-Frame-Options: DENY`). Live deployment: [https://aravind-aariv.netlify.app/](https://aravind-aariv.netlify.app/).
